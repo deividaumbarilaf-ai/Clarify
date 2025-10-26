@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clarify — Noticias informativas</title>
+  <meta name="description" content="Clarify: portal de noticias por categorías con registro e inicio de sesión." />
+  <link rel="stylesheet" href="Estilo.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <h1 class="brand">Clarify</h1>
+        <p class="tag">Noticias claras. Rápidas. Reales.</p>
+      </div>
+
+      <div class="header-controls">
+        <div id="authArea" class="auth-area">
+       
+          <button id="btnLogin" class="btn outline">Iniciar sesión</button>
+          <button id="btnRegister" class="btn">Registrarse</button>
+        </div>
+
+        <button id="btnPublish" class="btn primary" title="Publicar noticia" style="display:none">+ Publicar</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <h2 class="hero-title">Titular del día</h2>
+        <p id="heroHeadline" class="hero-headline">La tecnología educativa impulsa nuevas formas de aprender.</p>
+        <div class="hero-actions">
+          <button id="seeHeadlines" class="btn primary">Ver noticias</button>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-card">
+          <h4>Filtrar por categoría</h4>
+          <div class="chips">
+            <button class="chip active" data-category="all">Todas</button>
+            <button class="chip" data-category="Tecnología">Tecnología</button>
+            <button class="chip" data-category="Ciencia">Ciencia</button>
+            <button class="chip" data-category="Cultura">Cultura</button>
+            <button class="chip" data-category="Deportes">Deportes</button>
+            <button class="chip" data-category="Mundo">Mundo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+  
+    <section class="controls" aria-label="Buscar y filtrar">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Buscar noticias..." aria-label="Buscar noticias">
+        <button id="searchBtn" class="btn">Buscar</button>
+        <button id="clearSearch" class="btn outline">Limpiar</button>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <h2>Noticias</h2>
+      <div id="newsList" class="news-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section table-section">
+      <h3>Últimas noticias (resumen)</h3>
+      <div class="tabla-contenedor">
+        <table id="summaryTable" class="admin-table" aria-label="Resumen de noticias">
+          <thead>
+            <tr><th>Título</th><th>Categoría</th><th>Fecha</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalRegister" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar">&times;</button>
+      <h3>Crear cuenta</h3>
+      <form id="registerForm" class="auth-form">
+        <div class="form-row"><label for="regName">Nombre</label><input id="regName" type="text" required></div>
+        <div class="form-row"><label for="regEmail">Correo</label><input id="regEmail" type="email" required></div>
+        <div class="form-row"><label for="regPass">Contraseña</label><input id="regPass" type="password" minlength="6" required></div>
+        <div class="form-actions"><button type="submit" class="btn primary">Registrarme</button></div>
+      </form>
+      <p class="muted">La contraseña debe tener al menos 6 caracteres. (no uses contraseñas reales)</p>
+    </div>
+  </div>
+
+  <div id="modalLogin" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar">&times;</button>
+      <h3>Iniciar sesión</h3>
+      <form id="loginForm" class="auth-form">
+        <div class="form-row"><label for="logEmail">Correo</label><input id="logEmail" type="email" required></div>
+        <div class="form-row"><label for="logPass">Contraseña</label><input id="logPass" type="password" required></div>
+        <div class="form-actions"><button type="submit" class="btn primary">Entrar</button></div>
+      </form>
+      <p class="muted">¿No tienes cuenta? <button id="openRegisterFromLogin" class="link-like">Regístrate</button></p>
+    </div>
+  </div>
+
+  <div id="modalPublish" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar">&times;</button>
+      <h3>Publicar noticia</h3>
+      <form id="publishForm" class="news-form">
+        <input type="hidden" id="pubId">
+        <div class="form-row"><label for="pubTitle">Título</label><input id="pubTitle" type="text" required></div>
+        <div class="form-row"><label for="pubCategory">Categoría</label>
+          <select id="pubCategory" required>
+            <option value="">-- Seleccionar --</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Ciencia">Ciencia</option>
+            <option value="Cultura">Cultura</option>
+            <option value="Deportes">Deportes</option>
+            <option value="Mundo">Mundo</option>
+          </select>
+        </div>
+        <div class="form-row"><label for="pubImage">URL imagen (opcional)</label><input id="pubImage" type="url"></div>
+        <div class="form-row"><label for="pubContent">Contenido</label><textarea id="pubContent" rows="6" required></textarea></div>
+        <div class="form-actions"><button type="submit" class="btn primary">Guardar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalView" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar">&times;</button>
+      <h3 id="viewTitle"></h3>
+      <p class="meta" id="viewMeta"></p>
+      <img id="viewImage" src="" alt="" style="display:none">
+      <p id="viewBody"></p>
+      <div class="modal-actions">
+        <button id="viewEdit" class="btn">Editar (si eres autor)</button>
+        <button id="viewDelete" class="btn outline">Eliminar (si eres autor)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© <span id="year"></span> Clarify — Noticias informativas</p>
+    </div>
+  </footer>
+
+  <script src="Clarify.js" defer></script>
+</body>
+</html>
